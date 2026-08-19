@@ -1,6 +1,7 @@
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/mp?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    # 添加参数&rewriteBatchedStatements=true 3857ms 大幅缩短批量插入，写在了一个values里面
+    url: jdbc:mysql://localhost:3306/mp?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
     password: 123456
@@ -17,4 +18,18 @@ mybatis-plus:
     db-config:
       id-type: auto # 全局id类型为自增长
   mapper-locations: "classpath*:/mapper/**/*.xml" # Mapper.xml文件地址，当前这个是默认值。
+
+knife4j:
+  enable: true
+  openapi:
+    title: 用户管理接口文档
+    description: 用户管理接口文档
+    version: 1.0
+    concat: Junzhe Li
+    group:
+      default:
+        group-name: default
+        api-rule: package
+        api-rule-resources:
+          - com.itheima.mp.controller
 

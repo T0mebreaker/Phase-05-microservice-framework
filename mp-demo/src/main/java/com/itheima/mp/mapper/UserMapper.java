@@ -15,6 +15,9 @@ public interface UserMapper extends BaseMapper<User> {
     void updateBalanceByWrapper(@Param("amount") int amount,
                                 @Param("ew") QueryWrapper<User> queryWrapper);
 
+    @Update("UPDATE user SET balance = balance - #{amount} WHERE id=#{id}")
+    void deductBalance(@Param("id") Long id, @Param("amount") Integer amount);
+
 //    void saveUser(User user);
 //
 //    void deleteUser(Long id);
