@@ -21,7 +21,7 @@ public class IUserServiceImpl extends ServiceImpl<UserMapper, User>
         //1、查询用户
         User user = this.getById(id);
         //2、判断状态
-        if (user == null || user.getStatus() == 2) {
+        if (user == null || user.getStatus().getCode() == 2) {
             throw new RuntimeException("用户状态异常");
         }
         //3、判断余额
