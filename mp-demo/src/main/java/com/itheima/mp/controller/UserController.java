@@ -51,8 +51,10 @@ public class UserController {
     @ApiOperation("根据用户id查询用户")
     @GetMapping("/{id}")
     public UserVO queryById(@PathVariable("id") Long id) {
-        User user = userService.getById(id);
-        return BeanUtil.copyProperties(user, UserVO.class);
+//        User user = userService.getById(id);
+//        return BeanUtil.copyProperties(user, UserVO.class);
+        //根据用户id查询用户及收获地址
+        return userService.queryUserAndAddressById(id);
     }
 
     /**
